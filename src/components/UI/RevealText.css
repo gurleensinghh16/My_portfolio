@@ -1,0 +1,12 @@
+.reveal { display: inline-block; white-space: nowrap; }
+/* the mask hides each letter until it slides up; padding keeps g and y uncut */
+.reveal-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.reveal-char { display: inline-block; animation: flash 0.7s ease both; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes flash {
+  50% { color: var(--accent-2); text-shadow: 0 0 24px var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-char { animation: none; }
+}

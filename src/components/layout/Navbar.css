@@ -1,0 +1,26 @@
+.navbar { position: fixed; inset: 0 0 auto; z-index: 10; transition: background 0.3s, box-shadow 0.3s; }
+.navbar.scrolled { background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+
+.navbar-inner {
+  width: min(var(--width), 100% - 32px);
+  margin-inline: auto;
+  padding-block: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.navbar-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.navbar nav { display: flex; gap: 4px; }
+
+.navbar-link { position: relative; padding: 6px 14px; color: var(--muted); transition: color 0.2s; }
+.navbar-link:hover, .navbar-link.active { color: var(--text); }
+.navbar-link span:last-child { position: relative; }
+.navbar-pill { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 999px; }
+
+.navbar-progress { height: 2px; background: var(--accent); transform-origin: left; }
+
+@media (max-width: 500px) {
+  .navbar-link { padding: 6px 10px; }
+}

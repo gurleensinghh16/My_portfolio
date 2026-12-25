@@ -1,0 +1,89 @@
+.hero {
+  height: 100svh;
+  min-height: 600px;
+  padding: 110px max(24px, (100% - var(--width)) / 2) 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 600px) 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    'name photo role'
+    'socials photo button';
+  column-gap: 24px;
+  overflow: hidden;
+}
+
+.hero-name { grid-area: name; position: relative; z-index: 1; padding-top: 24px; }
+.hero-role { grid-area: role; position: relative; z-index: 1; padding-top: 24px; text-align: right; }
+.hero-small { color: var(--accent); font-size: 1.35rem; margin-bottom: 8px; }
+.hero h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 800; }
+.hero h2 { font-size: clamp(1.8rem, 2.9vw, 2.6rem); font-weight: 800; white-space: nowrap; }
+.hero h2 > span:first-child { color: var(--accent); }
+
+.hero-photo { grid-area: photo; position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 0; }
+.hero-photo img {
+  position: relative;
+  width: min(118%, 82svh);
+  max-width: none;
+  flex-shrink: 0;
+  display: block;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+.hero-light { position: absolute; bottom: 14%; left: 50%; translate: -50% 0; width: min(78%, 60svh); aspect-ratio: 1; }
+.hero-halo, .hero-core, .hero-ring { position: absolute; inset: 0; border-radius: 50%; }
+.hero-halo { background: conic-gradient(var(--accent), transparent 30%, var(--accent-2) 55%, transparent 80%, var(--accent)); filter: blur(38px); }
+.hero-core { background: radial-gradient(circle, var(--accent), transparent 68%); }
+.hero-ring {
+  inset: -6%;
+  background: conic-gradient(transparent 55%, var(--accent-2), transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+
+.hero-socials { grid-area: socials; align-self: end; position: relative; z-index: 1; display: flex; gap: 12px; padding-bottom: 52px; font-size: 0.9rem; font-weight: 500; }
+.hero-button {
+  grid-area: button;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 40px;
+  padding: 14px 36px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  box-shadow: inset 0 0 18px var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    padding-top: 120px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'name' 'photo' 'role' 'socials' 'button';
+    justify-items: center;
+    text-align: center;
+    row-gap: 20px;
+  }
+  .hero-role { text-align: center; padding-top: 0; }
+  .hero-photo { width: 100%; }
+  .hero-photo img { width: min(100%, 480px); }
+  .hero-socials { padding-bottom: 0; }
+  .hero-button { justify-self: center; }
+}
+.hero-social {
+  display: block;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.hero-social:hover { border-color: var(--accent); box-shadow: 0 8px 28px -8px var(--accent); }
+
+@media (max-width: 900px) {
+  .hero-socials { gap: 10px; }
+}

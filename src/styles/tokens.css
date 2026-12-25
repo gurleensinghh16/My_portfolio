@@ -1,0 +1,15 @@
+:root {
+   --bg: #0b0a09;
+  --card: #171513;
+  --text: #f7f3ec;
+  --muted: #a8a29a;
+  --line: #2a2622;
+  --accent: #ff7a1a;
+  --accent-2: #ffc247;
+
+  --font-display: 'Montserrat Variable', sans-serif;
+  --font-body: 'Montserrat Variable', system-ui, sans-serif;
+
+  --radius: 16px;
+  --width: 1248px;
+}
