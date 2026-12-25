@@ -2,6 +2,7 @@ export const profile = {
   name: 'Gurleen Singh',
   firstName: 'Gurleen',
   lastName: 'Singh',
+  tagline: 'I turn complex ideas into practical products.',
 }
 
 export const navLinks = [

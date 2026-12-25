@@ -87,3 +87,20 @@
 @media (max-width: 900px) {
   .hero-socials { gap: 10px; }
 }
+/* name and role sit level with the face */
+.hero .hero-name, .hero .hero-role { align-self: center; padding-top: 0; }
+.hero-tagline { max-width: 17em; margin-top: 18px; color: var(--muted); }
+.hero-cta {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .hero-tagline { margin-inline: auto; }
+}

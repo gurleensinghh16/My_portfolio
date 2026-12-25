@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { profile, socials } from '../../data/portfolio'
+import AuraPortrait from '../UI/AuraPortrait'
 import RevealText from '../UI/RevealText'
 import photo from '../../assets/me.webp'
+import HeroBackground from '../UI/HeroBackground'
 import './Hero.css'
 
 // reusable entrance: comes in from an offset after a small delay
@@ -15,7 +17,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero">       <HeroBackground word="DEVELOPER" />
       <div className="hero-name">
         <motion.p className="hero-small" {...enter(-40, 0, 0.2)}>Hello, I’m</motion.p>
         <h1>
@@ -23,33 +25,16 @@ export default function Hero() {
           <br />
           <RevealText text={profile.lastName} delay={0.75} />
         </h1>
+        <motion.p className="hero-tagline" {...enter(0, 24, 1.3)}>{profile.tagline}</motion.p>
+        <motion.div {...enter(0, 24, 1.5)}>
+          <motion.a href="#projects" className="hero-cta" whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.96 }}>
+            View projects
+          </motion.a>
+        </motion.div>
       </div>
 
-      <div className="hero-photo">
-        {/* the light switches on once, then keeps moving */}
-        <motion.div
-          className="hero-light"
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, delay: 0.2, ease: 'easeOut' }}
-        >
-          <motion.div
-            className="hero-halo"
-            animate={reduceMotion ? undefined : { rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.div
-            className="hero-core"
-            animate={reduceMotion ? undefined : { scale: [1, 1.18, 1], opacity: [0.35, 0.65, 0.35] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.div
-            className="hero-ring"
-            animate={reduceMotion ? undefined : { rotate: -360 }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          />
-        </motion.div>
-        <motion.img src={photo} alt="Portrait of Gurleen Singh" {...enter(0, 90, 0)} />
+            <div className="hero-photo">
+        <AuraPortrait src={photo} alt="Portrait of Gurleen Singh" />
       </div>
 
       <div className="hero-role">
