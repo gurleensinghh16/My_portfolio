@@ -33,5 +33,5 @@
 .navbar-link.lit { color: var(--text); }
 
 @media (max-width: 400px) {
-  .navbar-link { padding-inline: 13px; font-size: 0.82rem; }
+  .navbar-link { padding-inline: 9px; font-size: 0.8rem; }
 }

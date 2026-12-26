@@ -1,0 +1,127 @@
+.project-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  transition: border-color 0.3s;
+}
+.project-cover {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #7a3208, var(--card) 75%);
+}
+.project-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.project-cover span { display: grid; place-items: center; height: 100%; font-size: 1.9rem; font-weight: 300; }
+
+.project-info { display: flex; flex-direction: column; gap: 12px; padding: 18px; }
+.project-head span { font-size: 0.85rem; color: var(--accent-2); }
+.project-head h3 { font-size: 1.4rem; font-weight: 600; }
+.project-body { display: flex; gap: 16px; }
+.project-body ul { flex: 0 0 36%; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; padding: 0; list-style: none; }
+.project-body li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(247, 243, 236, 0.12);
+  border-radius: 99px;
+  background: rgba(247, 243, 236, 0.05);
+  font-size: 0.8rem;
+}
+.project-body li svg { flex: none; color: var(--accent-2); }
+.project-text { flex: 1; font-size: 0.92rem; line-height: 1.45; color: #d6d1c9; }
+.project-links { display: flex; gap: 10px; font-size: 0.95rem; }
+.project-links a { padding: 7px 18px; border-radius: 99px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+.project-links a + a { background: none; color: var(--text); border: 1px solid var(--line); }
+.project-links span { color: var(--muted); }
+
+/* orbit layout: the picture fills the card, then shrinks to the top left */
+.orbit .project-cover {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 18px;
+  transform-origin: left top;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.orbit .project-info { position: absolute; inset: 0; gap: 0; padding: 18px; pointer-events: none; }
+
+/* right column: title on top, button pinned to the bottom */
+.orbit .project-head,
+.orbit .project-text,
+.orbit .project-links { margin-left: calc(36% + 30px); }
+.orbit .project-text { margin-top: 10px; font-size: 1.05rem; line-height: 1.4; }
+
+.orbit .project-links { margin-top: auto; flex-wrap: wrap; }
+
+/* tech stack sits at the bottom left, well clear of the picture */
+.orbit .project-body { display: contents; }
+.orbit .project-body ul { position: absolute; left: 16px; top: calc(36% + 46px); gap: 10px 8px; width: calc(36% + 10px); }
+
+
+.orbit .project-head,
+.orbit .project-body > *,
+.orbit .project-links { opacity: 0; transform: translateY(14px); transition: opacity 0.3s, transform 0.35s; }
+
+/* a quiet, lighter edge when open */
+.orbit .project-card.open,
+.orbit .project-card:focus-within { border-color: rgba(247, 243, 236, 0.22); }
+.orbit .project-card.open .project-cover,
+.orbit .project-card:focus-within .project-cover { transform: translate(16px, 16px) scale(0.36); }
+.orbit .project-card.open .project-head,
+.orbit .project-card.open .project-body > *,
+.orbit .project-card.open .project-links,
+.orbit .project-card:focus-within .project-head,
+.orbit .project-card:focus-within .project-body > *,
+.orbit .project-card:focus-within .project-links { opacity: 1; transform: none; transition-delay: 0.15s; }
+/* hidden links can't be clicked by accident */
+.orbit .project-card.open .project-links a,
+.orbit .project-card:focus-within .project-links a { pointer-events: auto; }
+@media (hover: hover) {
+  .orbit.landed .project-card:hover { border-color: rgba(247, 243, 236, 0.22); }
+  .orbit.landed .project-card:hover .project-cover { transform: translate(16px, 16px) scale(0.36); }
+  .orbit.landed .project-card:hover .project-head,
+  .orbit.landed .project-card:hover .project-body > *,
+  .orbit.landed .project-card:hover .project-links { opacity: 1; transform: none; transition-delay: 0.15s; }
+  .orbit.landed .project-card:hover .project-links a { pointer-events: auto; }
+}
+
+/* smaller windows: tighter text so everything fits */
+@media (max-width: 1100px), (max-height: 760px) {
+  .orbit .project-head h3 { font-size: 1.2rem; }
+  .orbit .project-body ul { top: calc(36% + 36px); gap: 7px 5px; }
+  .orbit .project-body li { gap: 4px; padding: 2px 7px; font-size: 0.72rem; }
+  .orbit .project-text { margin-top: 8px; font-size: 0.92rem; line-height: 1.35; }
+  .orbit .project-links { font-size: 0.85rem; }
+  .orbit .project-links a { padding: 5px 15px; }
+}
+
+/* narrow phones: tech above the explanation */
+@media (max-width: 480px) {
+  .project-body { flex-direction: column; gap: 10px; }
+  .project-body ul { flex-basis: auto; }
+}
+/* a warm light on the border, following the mouse */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0), rgba(255, 170, 90, 0.9), transparent 70%);
+  /* keep only the thin ring, not the middle */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .project-card:hover::after { opacity: 1; }
+}

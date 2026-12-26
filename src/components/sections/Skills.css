@@ -1,0 +1,49 @@
+.skills { padding-block: 100px 80px; }
+.skills h2 {
+  width: min(var(--width), 100% - 48px);
+  margin-inline: auto;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 200;
+}
+.skills-row { position: relative; overflow: hidden; padding-block: 36px 12px; }
+
+/* soft fade on both edges */
+.skills-row::before,
+.skills-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(40px, 10vw, 160px);
+  pointer-events: none;
+}
+.skills-row::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.skills-row::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+.skills-track {
+  display: flex;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+.skills-item { display: flex; }
+
+/* the row stops while the mouse is on it */
+.skills-track:hover { animation-play-state: paused; }
+
+@keyframes slide {
+  to { transform: translateX(-33.3333%); }
+}
+
+/* phones, keyboard users and reduced motion: a row you scroll yourself */
+.skills-row:has(:focus-visible) { overflow-x: auto; }
+.skills-row:has(:focus-visible)::before,
+.skills-row:has(:focus-visible)::after { display: none; }
+.skills-row:has(:focus-visible) .skills-track { animation: none; padding-inline: 24px; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .skills-row { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; }
+  .skills-track { animation: none; padding-inline: 24px; }
+  .skills-item { scroll-snap-align: start; }
+  .skills-item.copy { display: none; }
+  .skills-row::before, .skills-row::after { display: none; }
+}
