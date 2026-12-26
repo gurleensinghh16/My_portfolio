@@ -19,7 +19,7 @@ export const socials = [
 ]
 
 export const about = {
-  title: 'A little about me.',
+  title: 'About me.',
   intro:
     'I’m an aspiring Full-Stack AI Engineer, driven by curiosity. I enjoy exploring new ideas, solving complex problems and turning concepts into useful digital experiences.',
   pointsTitle: 'What drives me',
