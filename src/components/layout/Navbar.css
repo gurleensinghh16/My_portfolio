@@ -1,53 +1,37 @@
-.navbar { position: fixed; inset: 0 0 auto; z-index: 10; padding-top: 14px; }
+/* the header spans the page but only the capsule catches the mouse */
+.navbar { position: fixed; inset: 16px 0 auto; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
 
-/* the capsule that holds everything */
-.navbar-inner {
+.navbar-capsule {
   position: relative;
-  width: min(var(--width), 100% - 40px);
-  margin-inline: auto;
-  padding: 9px 10px 9px 24px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 999px;
-  transition: background 0.3s;
+  background: color-mix(in srgb, var(--text) 82%, transparent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  pointer-events: auto;
 }
-.navbar.scrolled .navbar-inner { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); }
 
-.navbar-particles { position: absolute; top: -24px; left: -24px; width: calc(100% + 48px); height: calc(100% + 48px); pointer-events: none; }
+.navbar-liquid { position: absolute; top: 5px; left: 0; width: 100%; height: 36px; overflow: visible; pointer-events: none; }
+.navbar-liquid path { fill: var(--bg); }
+.navbar-ghost { position: absolute; top: 5px; height: 36px; border-radius: 999px; background: rgb(11 10 9 / 0.09); }
 
-.navbar-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
-.navbar-brand span { color: var(--accent); }
-
-.navbar-links { display: flex; gap: 8px; }
-.navbar-link { padding: 9px 20px; font-size: 0.9rem; font-weight: 600; color: var(--muted); transition: color 0.2s; }
+.navbar-link {
+  position: relative;
+  height: 36px;
+  padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #56514a;
+  transition: color 0.2s;
+}
+.navbar-link:hover { color: var(--bg); }
 .navbar-link.lit { color: var(--text); }
 
-.navbar-cta { justify-self: end; padding: 10px 24px; border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent); font-size: 0.9rem; font-weight: 700; }
-
-.navbar-toggle { display: none; }
-.navbar-menu { display: none; }
-.navbar-progress { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; }
-
-@media (max-width: 700px) {
-  .navbar-inner { grid-template-columns: 1fr auto; padding-left: 20px; }
-  .navbar.scrolled .navbar-menu { background: color-mix(in srgb, var(--bg) 96%, transparent); }
-  .navbar-links, .navbar-cta { display: none; }
-  .navbar-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-    cursor: pointer;
-  }
-  .navbar-toggle span { width: 20px; height: 2px; background: var(--text); }
-  .navbar-menu { display: block; overflow: hidden; margin: 8px 20px 0; padding-inline: 20px; border-radius: 20px; }
-  .navbar-menu a { display: block; padding-block: 14px; font-weight: 600; border-top: 1px solid var(--line); }
+@media (max-width: 400px) {
+  .navbar-link { padding-inline: 13px; font-size: 0.82rem; }
 }

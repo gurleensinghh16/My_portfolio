@@ -1,0 +1,18 @@
+.type-hidden { visibility: hidden; }
+
+/* zero-width box, so the cursor never pushes the text around */
+.type-cursor { position: relative; }
+.type-cursor::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  bottom: -0.05em;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+}
+/* solid while typing, blinks once the line is finished */
+.type-cursor.blink::after { animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

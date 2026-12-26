@@ -1,7 +1,10 @@
 import { MotionConfig } from 'motion/react'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
-import { navLinks } from './data/portfolio'
+import About from './components/sections/About'
+
+
+const upcoming = ['skills', 'projects', 'contact']
 
 export default function App() {
   return (
@@ -9,11 +12,11 @@ export default function App() {
       <Navbar />
       <main id="top">
         <Hero />
-
+        <About />
         {/* temporary blocks, replaced in later steps */}
-        {navLinks.map(({ id, label }) => (
+        {upcoming.map((id) => (
           <section key={id} id={id} style={{ minHeight: '100vh', padding: '120px 24px' }}>
-            <h2>{label}</h2>
+            <h2 style={{ textTransform: 'capitalize' }}>{id}</h2>
           </section>
         ))}
       </main>
