@@ -17,9 +17,24 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/gurleensinghh16' },
   { label: 'LeetCode', href: 'https://leetcode.com/u/gurleensingh16/' },
 ]
+
 export const about = {
-  title: 'About me.',
+  title: 'A little about me.',
   intro:
-    'I’m a developer driven by curiosity, innovation and the ambition to build meaningful technology. I enjoy turning complex ideas into practical solutions and leading them from concept to execution.',
-  goal: 'My goal is to create intelligent, impactful digital experiences where full-stack development meets AI.',
+    'I’m an aspiring Full-Stack AI Engineer, driven by curiosity. I enjoy exploring new ideas, solving complex problems and turning concepts into useful digital experiences.',
+  pointsTitle: 'What drives me',
+  points: [
+    { lead: 'Building & creating:', text: 'Turning ideas into practical, user-focused applications.' },
+    { lead: 'Exploring AI:', text: 'Finding ways to bring intelligent features into modern software.' },
+    { lead: 'Continuous growth:', text: 'Learning, experimenting and challenging myself to improve.' },
+    { lead: 'Taking initiative:', text: 'Owning responsibility, collaborating and leading where I can.' },
+  ],
+}
+
+export const card = {
+  name: 'Gurleen Singh',
+  role: 'Aspiring Full-Stack AI Engineer',
+  email: 'gurleensinghh16@gmail.com',
+  resume: '/resume.pdf', // the file goes in the public folder
+  skills: ['C++', 'JavaScript', 'React', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'Supabase'],
 }
