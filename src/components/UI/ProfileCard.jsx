@@ -84,7 +84,7 @@ export default function ProfileCard() {
             <a href={card.resume} target="_blank" rel="noreferrer">
               Resume
             </a>
-            <a href={`mailto:${card.email}`}>Email me</a>
+            <a href={`mailto:${card.email}`}>Email</a>
             {links.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
                 {link.label}
